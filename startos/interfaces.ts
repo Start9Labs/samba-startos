@@ -6,6 +6,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   const multi = sdk.MultiHost.of(effects, 'smb')
   const origin = await multi.bindPort(smbPort, {
     protocol: null,
+    transport: 'tcp',
     addSsl: null,
     preferredExternalPort: smbExternalPort,
     secure: { ssl: false },

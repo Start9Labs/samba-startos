@@ -18,7 +18,7 @@ curl -s "https://hub.docker.com/v2/repositories/library/debian/tags?page_size=10
   | jq -r '.results[].name' | grep -E '^trixie-[0-9]{8}-slim$' | sort | tail -1
 ```
 
-A build fails with `Version '…' for 'samba' was not found` once Debian publishes a newer version and drops the pinned one from its mirrors. That is the cue to bump.
+Bump the pins when APT can no longer install the pinned version. This includes exact-version dependency conflicts when a newer Debian security revision becomes the candidate and the old version is still listed.
 
 ## Applying the bump
 

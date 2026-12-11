@@ -1,8 +1,8 @@
 # Samba for StartOS: Debian stable's samba package, with smbclient for the
 # health check. Both pins move together; see UPDATING.md.
-FROM debian:trixie-20261104-slim
+FROM debian:trixie-20261123-slim
 
-ARG SAMBA_VERSION=2:4.22.11+dfsg-0+deb13u1
+ARG SAMBA_VERSION=2:4.22.11+dfsg-0+deb13u2
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
